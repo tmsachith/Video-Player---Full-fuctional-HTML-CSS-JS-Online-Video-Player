@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Video Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Custom Video Player</h1>
+        
+        <!-- Video URL Input Section -->
+        <div class="url-input-section">
+            <input type="url" id="videoUrl" placeholder="Enter video URL (MP4, WebM, OGG)" class="url-input">
+            <button id="loadVideo" class="load-btn">Load Video</button>
+        </div>
+
+        <!-- Video Player Container -->
+        <div class="video-container">
+            <!-- Video Element -->
+            <video id="videoPlayer" class="video-element" preload="metadata">
+                <source src="" type="video/mp4">
+                <track id="subtitleTrack" kind="subtitles" src="" srclang="en" label="English" default>
+                Your browser does not support the video tag.
+            </video>
+
+            <!-- Custom Controls Overlay -->
+            <div class="controls-overlay" id="controlsOverlay">
+                <!-- Top Controls -->
+                <div class="top-controls">
+                    <div class="quality-container">
+                        <select id="qualitySelect" class="quality-select" disabled>
+                            <option value="">Select Quality</option>
+                            <option value="original">Original</option>
+                            <option value="720p">720p HD</option>
+                            <option value="480p">480p</option>
+                            <option value="360p">360p</option>
+                        </select>
+                    </div>
+                    <div class="subtitle-container">
+                        <input type="file" id="subtitleFile" accept=".vtt" class="subtitle-input">
+                        <button id="toggleSubtitles" class="subtitle-btn">CC</button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-filled" id="progressFilled"></div>
+                        <div class="progress-handle" id="progressHandle"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="currentTime">00:00</span> / <span id="totalTime">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Bottom Controls -->
+                <div class="bottom-controls">
+                    <!-- Left Controls -->
+                    <div class="left-controls">
+                        <button id="playPauseBtn" class="control-btn play-pause">
+                            <span class="play-icon">▶</span>
+                            <span class="pause-icon" style="display: none;">⏸</span>
+                        </button>
+                        <button id="stopBtn" class="control-btn">⏹</button>
+                        
+                        <!-- Volume Controls -->
+                        <div class="volume-container">
+                            <button id="muteBtn" class="control-btn">
+                                <span class="volume-icon">🔊</span>
+                                <span class="mute-icon" style="display: none;">🔇</span>
+                            </button>
+                            <div class="volume-slider-container">
+                                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Controls -->
+                    <div class="right-controls">
+                        <select id="playbackSpeed" class="speed-select">
+                            <option value="0.5">0.5x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2">2x</option>
+                        </select>
+                        <button id="fullscreenBtn" class="control-btn">⛶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+                <div class="spinner"></div>
+                <span>Loading...</span>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>Keyboard Shortcuts:</h3>
+            <ul>
+                <li><strong>Space:</strong> Play/Pause</li>
+                <li><strong>↑/↓:</strong> Volume Up/Down</li>
+                <li><strong>F:</strong> Toggle Fullscreen</li>
+                <li><strong>M:</strong> Mute/Unmute</li>
+                <li><strong>←/→:</strong> Seek Backward/Forward (10s)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
